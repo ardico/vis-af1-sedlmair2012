@@ -35,6 +35,7 @@
   .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 10px 12px; font-size: .86rem; max-width: 300px; box-shadow: 0 10px 28px rgba(20,30,50,.18); opacity: 0; transition: opacity .15s; line-height: 1.4; }
   .tip b { display: block; margin-bottom: 4px; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--suave); }
   .tip i { color: #8a92a3; display: block; margin-top: 6px; font-size: .76rem; }
+  .tip small { display: block; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--borda); font-size: .76rem; color: #2f6690; }
   footer { margin-top: 28px; font-size: .8rem; color: var(--suave); line-height: 1.6; }
   footer a { color: #2f6690; }
   @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } .controls { position: static; width: auto; align-items: flex-start; text-align: left; margin-bottom: 8px; } }
@@ -151,7 +152,7 @@
   const tip = d3.select("#tip");
   const mostra = (ev, a) => {
     const e = etapas.find(z => z.id === a.etapa);
-    tip.html(`<b>PF-${a.pf} · ${e.nome}</b>${a.pt}<i>${a.en}</i>`).style("opacity", 1);
+    tip.html(`<b>PF-${a.pf} · ${e.nome}</b>${a.pt}<i>${a.en}</i>${a.etapa === "winnow" ? `<small>Peneirar (<em>winnow</em>): separar as colaborações promissoras das que não servem.</small>` : ""}`).style("opacity", 1);
     const r = ev.currentTarget.getBoundingClientRect();
     tip.style("left", (window.scrollX + r.right + 8) + "px").style("top", (window.scrollY + r.top - 8) + "px");
   };
