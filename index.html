@@ -6,36 +6,63 @@
 <title>As 32 armadilhas de um design study, etapa a etapa (Sedlmair, Meyer e Munzner, 2012)</title>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #222; margin: 0; background: #fff; }
-  main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 40px; }
-  h1 { font-size: 1.6rem; margin: 0 0 4px; line-height: 1.25; }
-  .sub { color: #555; margin: 0 0 14px; font-size: 1rem; }
-  .controls { margin: 6px 0 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: .9rem; color: #555; }
-  button { font: inherit; font-size: .9rem; padding: 6px 12px; border: 1px solid #b03a2e; background: #fff; color: #b03a2e; border-radius: 4px; cursor: pointer; }
-  button[aria-pressed="true"] { background: #b03a2e; color: #fff; }
-  svg { width: 100%; height: auto; display: block; }
-  .pt circle { cursor: pointer; transition: opacity .25s; }
-  .pt text { pointer-events: none; font-size: 10px; fill: #fff; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+  :root { --tinta: #1d2330; --suave: #5b6475; --fundo: #f4f5f8; --cartao: #fff; --borda: #e3e6ec; --vermelho: #b03a2e; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif; color: var(--tinta); margin: 0; background: var(--fundo); -webkit-font-smoothing: antialiased; }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 48px; }
+  .eyebrow { display: inline-block; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #2f6690; background: #e4eef6; padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+  h1 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin: 0 0 10px; line-height: 1.15; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--vermelho); }
+  .sub { color: var(--suave); margin: 0 0 24px; font-size: 1.05rem; line-height: 1.5; max-width: 760px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .stat { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 1.9rem; line-height: 1; margin-bottom: 6px; }
+  .stat span { font-size: .85rem; color: var(--suave); }
+  .stat.dest b { color: var(--vermelho); }
+  .cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; padding: 18px 18px 8px; box-shadow: 0 8px 24px rgba(20,30,50,.06); }
+  #fig { position: relative; }
+  .controls { position: absolute; top: 20%; right: 1.5%; width: 34%; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: right; font-size: .85rem; color: #444; }
+  button { font: inherit; font-size: .9rem; font-weight: 600; padding: 9px 16px; border: none; background: var(--vermelho); color: #fff; border-radius: 999px; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px rgba(176,58,46,.35); transition: transform .15s, background .15s; }
+  button:hover { background: #8e2c22; transform: translateY(-1px); }
+  button:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+  button[aria-pressed="true"] { background: #fff; color: var(--vermelho); box-shadow: inset 0 0 0 2px var(--vermelho); }
+  #nota { max-width: 300px; line-height: 1.4; }
+  svg { width: 100%; height: auto; display: block; font-family: inherit; }
+  .pt circle { cursor: pointer; transition: opacity .25s, fill .25s; }
+  .pt text { pointer-events: none; font-size: 10px; fill: #fff; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
   .pt:focus { outline: none; }
-  .pt:focus circle, .pt:hover circle { stroke: #222; stroke-width: 2; }
-  .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid #bbb; border-radius: 4px; padding: 8px 10px; font-size: .85rem; max-width: 300px; box-shadow: 0 2px 8px rgba(0,0,0,.15); opacity: 0; transition: opacity .15s; }
-  .tip b { display: block; margin-bottom: 2px; }
-  .tip i { color: #666; display: block; margin-top: 4px; font-size: .78rem; }
-  footer { margin-top: 14px; font-size: .8rem; color: #666; line-height: 1.5; }
+  .pt:focus circle, .pt:hover circle { stroke: var(--tinta); stroke-width: 2.5; }
+  .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 10px 12px; font-size: .86rem; max-width: 300px; box-shadow: 0 10px 28px rgba(20,30,50,.18); opacity: 0; transition: opacity .15s; line-height: 1.4; }
+  .tip b { display: block; margin-bottom: 4px; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--suave); }
+  .tip i { color: #8a92a3; display: block; margin-top: 6px; font-size: .76rem; }
+  footer { margin-top: 28px; font-size: .8rem; color: var(--suave); line-height: 1.6; }
+  footer a { color: #2f6690; }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } .controls { position: static; width: auto; align-items: flex-start; text-align: left; margin-bottom: 8px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>20 das 32 armadilhas surgem antes da primeira linha de código</h1>
-  <p class="sub">As armadilhas que Sedlmair, Meyer e Munzner (2012) identificam em projetos de visualização feitos com especialistas, distribuídas pelas nove etapas do método. Cada ponto é uma armadilha: passe o rato (ou use o teclado) para a ler.</p>
-  <div class="controls">
-    <button id="btnPrem" aria-pressed="false">Destacar as armadilhas «prematuras»</button>
-    <span id="nota"></span>
+  <span class="eyebrow">VIS · AF1 · Sedlmair, Meyer e Munzner (2012)</span>
+  <h1><em>20 das 32</em> armadilhas surgem antes da primeira linha de código</h1>
+  <p class="sub">As armadilhas que os autores identificam em projetos de visualização feitos com especialistas, distribuídas pelas nove etapas do método. Cada ponto é uma armadilha: passe o rato (ou use o teclado) para a ler.</p>
+  <div class="stats">
+    <div class="stat"><b>32</b><span>armadilhas no total</span></div>
+    <div class="stat dest"><b>20</b><span>antes de implementar</span></div>
+    <div class="stat"><b>9</b><span>na etapa de joeirar</span></div>
+    <div class="stat"><b>2</b><span>na programação em si</span></div>
   </div>
-  <div id="fig"></div>
+  <div class="cartao">
+<div id="fig">
+    <div class="controls">
+      <button id="btnPrem" aria-pressed="false">▶ Destacar as armadilhas «prematuras»</button>
+      <span id="nota"></span>
+    </div>
+  </div>
+  </div>
   <footer>
-    Fonte: Sedlmair, M., Meyer, M., &amp; Munzner, T. (2012). Design study methodology: Reflections from the trenches and the stacks. <em>IEEE Transactions on Visualization and Computer Graphics, 18</em>(12), 2431–2440. https://doi.org/10.1109/TVCG.2012.213. Dados: tabela 1 (p. 2438), em tradução livre.<br>
-    Figura original feita em D3: não reproduz as figuras do artigo. Armando Correia, AF1 de VIS, Doutoramento em Ciência e Tecnologia Web, 2026.
+    Fonte: Sedlmair, M., Meyer, M., &amp; Munzner, T. (2012). Design study methodology: Reflections from the trenches and the stacks. <em>IEEE Transactions on Visualization and Computer Graphics, 18</em>(12), 2431–2440. <a href="https://doi.org/10.1109/TVCG.2012.213">https://doi.org/10.1109/TVCG.2012.213</a>. Dados: tabela 1 (p. 2438), em tradução livre.<br>
+    Figura original feita em D3: não reproduz as figuras do artigo. Código: <a href="https://github.com/ardico/vis-af1-sedlmair2012">github.com/ardico/vis-af1-sedlmair2012</a>. Armando Correia, AF1 de VIS, Doutoramento em Ciência e Tecnologia Web, 2026.
   </footer>
 </main>
 <div class="tip" id="tip"></div>
@@ -64,7 +91,7 @@
   // zona antes da implementação
   const xIni = x("learn") - 6, xImp = x("implement") - x.step() * x.paddingInner() / 2;
   svg.append("rect").attr("x", xIni).attr("y", m.t - 10).attr("width", xImp - xIni).attr("height", base - m.t + 14)
-    .attr("fill", "#f3efe6");
+    .attr("fill", "#f6f1e7").attr("rx", 8);
   svg.append("line").attr("x1", xImp).attr("x2", xImp).attr("y1", m.t - 40).attr("y2", base + 4)
     .attr("stroke", "#444").attr("stroke-dasharray", "4 4");
 
@@ -81,7 +108,15 @@
   const g = svg.append("g").selectAll("g").data(arm).join("g")
     .attr("class", "pt").attr("tabindex", 0)
     .attr("transform", a => `translate(${x(a.etapa) + x.bandwidth() / 2},${base - R - a.k * passo})`);
+  const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   g.append("circle").attr("r", R).attr("fill", a => cores[fase[a.etapa]]);
+  if (!reduz) {
+    g.attr("opacity", 0)
+      .attr("transform", a => `translate(${x(a.etapa) + x.bandwidth() / 2},${base - R - a.k * passo - 40})`)
+      .transition().delay(a => a.pf * 35).duration(500).ease(d3.easeBackOut)
+      .attr("opacity", 1)
+      .attr("transform", a => `translate(${x(a.etapa) + x.bandwidth() / 2},${base - R - a.k * passo})`);
+  }
   g.append("text").text(a => a.pf);
   g.attr("role", "img").attr("aria-label", a => `PF-${a.pf}: ${a.pt}`);
 
@@ -127,7 +162,7 @@
   const btn = d3.select("#btnPrem");
   btn.on("click", () => {
     const on = btn.attr("aria-pressed") !== "true";
-    btn.attr("aria-pressed", on);
+    btn.attr("aria-pressed", on).text(on ? "✕ Mostrar todas as armadilhas" : "▶ Destacar as armadilhas «prematuras»");
     g.select("circle").attr("opacity", a => !on || a.prematura ? 1 : 0.15)
       .attr("fill", a => on && a.prematura ? "#b03a2e" : cores[fase[a.etapa]]);
     d3.select("#nota").text(on ? `${nPrem} armadilhas falam em avançar, começar, comprometer-se ou terminar cedo demais, do início ao fim do projeto.` : "");
