@@ -159,7 +159,10 @@
       .on("mouseleave blur", esconde);
   });
   svg.append("text").attr("x", x("geral") + x.bandwidth() / 2).attr("y", base + 78).attr("text-anchor", "middle")
-    .attr("font-size", 12).attr("fill", cores.geral).text("transversal");
+    .attr("font-size", 13).attr("font-weight", 600).attr("fill", cores.geral).text("Transversal")
+    .attr("class", "rot").attr("tabindex", 0)
+    .on("mouseenter focus", ev => mostraRot(ev, "Transversal", "general", "Não é uma fase do método: a armadilha pode surgir em qualquer fase."))
+    .on("mouseleave blur", esconde);
 
   // anotação no peneirar
   svg.append("text").attr("x", x("winnow") + x.bandwidth() / 2).attr("y", base - 9 * passo - 8)
