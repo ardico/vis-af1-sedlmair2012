@@ -35,6 +35,8 @@
   .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 10px 12px; font-size: .86rem; max-width: 300px; box-shadow: 0 10px 28px rgba(20,30,50,.18); opacity: 0; transition: opacity .15s; line-height: 1.4; }
   .tip b { display: block; margin-bottom: 4px; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--suave); }
   .tip i { color: #8a92a3; display: block; margin-top: 6px; font-size: .76rem; }
+  .rot { cursor: help; text-decoration: underline dotted #9aa3b2; text-underline-offset: 4px; outline: none; }
+  .rot:hover, .rot:focus { opacity: .7; }
   .tip small { display: block; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--borda); font-size: .76rem; color: #2f6690; }
   footer { margin-top: 28px; font-size: .8rem; color: var(--suave); line-height: 1.6; }
   footer a { color: #2f6690; }
@@ -46,7 +48,7 @@
 <main>
   <span class="eyebrow">VIS · AF1 · Sedlmair, Meyer e Munzner (2012)</span>
   <h1><em>20 das 32</em> armadilhas surgem antes da primeira linha de código</h1>
-  <p class="sub">As armadilhas que os autores identificam em projetos de visualização feitos com especialistas, distribuídas pelas nove etapas do método. Cada ponto é uma armadilha: passe o rato (ou use o teclado) para a ler.</p>
+  <p class="sub">As armadilhas que os autores identificam em projetos de visualização feitos com especialistas, distribuídas pelas nove etapas do método. Cada ponto é uma armadilha: passe o rato (ou use o teclado) para a ler. Os nomes das etapas e das fases também têm uma explicação.</p>
   <div class="stats">
     <div class="stat"><b>32</b><span>armadilhas no total</span></div>
     <div class="stat dest"><b>20</b><span>antes de implementar</span></div>
@@ -78,6 +80,18 @@
   const W = 960, H = 560, m = { t: 70, r: 20, b: 110, l: 20 };
   const x = d3.scaleBand().domain(etapas.map(e => e.id)).range([m.l, W - m.r]).paddingInner(0.12);
   const R = 13, passo = 30, base = H - m.b;
+
+  const tip = d3.select("#tip");
+  const esconde = () => tip.style("opacity", 0);
+  const posiciona = ev => {
+    const r = ev.currentTarget.getBoundingClientRect();
+    let l = window.scrollX + r.right + 8;
+    if (r.right + 320 > window.innerWidth) l = window.scrollX + r.left - 318;
+    tip.style("left", l + "px").style("top", (window.scrollY + r.top - 8) + "px");
+  };
+  const mostraRot = (ev, nome, en, def) => {
+    tip.html(`<b>${nome} · <em>${en}</em></b>${def}`).style("opacity", 1); posiciona(ev);
+  };
 
   // posição de cada ponto na pilha da sua etapa
   const cont = {};
@@ -122,7 +136,8 @@
   g.attr("role", "img").attr("aria-label", a => `PF-${a.pf}: ${a.pt}`);
 
   // etiquetas das etapas
-  svg.append("g").selectAll("text").data(etapas).join("text")
+  const rotEtapas = svg.append("g").selectAll("text").data(etapas).join("text")
+    .attr("class", "rot").attr("tabindex", 0)
     .attr("x", e => x(e.id) + x.bandwidth() / 2).attr("y", base + 22)
     .attr("text-anchor", "middle").attr("font-size", 13)
     .attr("font-weight", e => e.id === "winnow" || e.id === "implement" ? 700 : 400)
@@ -137,8 +152,11 @@
   fases.forEach(([f, es]) => {
     const x0 = x(es[0].id), x1 = x(es[es.length - 1].id) + x.bandwidth();
     svg.append("rect").attr("x", x0).attr("y", base + 54).attr("width", x1 - x0).attr("height", 5).attr("fill", cores[f]);
-    svg.append("text").attr("x", (x0 + x1) / 2).attr("y", base + 78).attr("text-anchor", "middle")
-      .attr("font-size", 13).attr("font-weight", 600).attr("fill", cores[f]).text(nomesFase[f]);
+    const fd = dados.fases.find(z => z.id === f);
+    svg.append("text").attr("class", "rot").attr("tabindex", 0).attr("x", (x0 + x1) / 2).attr("y", base + 78).attr("text-anchor", "middle")
+      .attr("font-size", 13).attr("font-weight", 600).attr("fill", cores[f]).text(nomesFase[f])
+      .on("mouseenter focus", ev => mostraRot(ev, fd.nome, fd.en, fd.def))
+      .on("mouseleave blur", esconde);
   });
   svg.append("text").attr("x", x("geral") + x.bandwidth() / 2).attr("y", base + 78).attr("text-anchor", "middle")
     .attr("font-size", 12).attr("fill", cores.geral).text("transversal");
@@ -148,15 +166,15 @@
     .attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#333")
     .text("escolher o problema e os parceiros");
 
+  rotEtapas.on("mouseenter focus", (ev, e) => mostraRot(ev, e.nome, e.en, e.def)).on("mouseleave blur", esconde);
+
   // dica
-  const tip = d3.select("#tip");
   const mostra = (ev, a) => {
     const e = etapas.find(z => z.id === a.etapa);
-    tip.html(`<b>PF-${a.pf} · ${e.nome}</b>${a.pt}<i>${a.en}</i>${a.etapa === "winnow" ? `<small>Peneirar (<em>winnow</em>): separar as colaborações promissoras das que não servem.</small>` : ""}`).style("opacity", 1);
-    const r = ev.currentTarget.getBoundingClientRect();
-    tip.style("left", (window.scrollX + r.right + 8) + "px").style("top", (window.scrollY + r.top - 8) + "px");
+    tip.html(`<b>PF-${a.pf} · ${e.nome}</b>${a.pt}<i>${a.en}</i>`).style("opacity", 1);
+    posiciona(ev);
   };
-  g.on("mouseenter focus", mostra).on("mouseleave blur", () => tip.style("opacity", 0));
+  g.on("mouseenter focus", mostra).on("mouseleave blur", esconde);
 
   // botão das prematuras
   const nPrem = arm.filter(a => a.prematura).length;

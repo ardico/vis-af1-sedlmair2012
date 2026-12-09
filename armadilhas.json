@@ -2,49 +2,321 @@
   "fonte": "Sedlmair, M., Meyer, M., & Munzner, T. (2012). Design study methodology: Reflections from the trenches and the stacks. IEEE TVCG, 18(12), 2431-2440. Tabela 1, p. 2438.",
   "nota": "Traducao livre para portugues de Portugal. Original em ingles entre parenteses.",
   "etapas": [
-    {"id": "geral",       "nome": "geral",         "fase": "geral"},
-    {"id": "learn",       "nome": "aprender",      "fase": "precondicao"},
-    {"id": "winnow",      "nome": "peneirar",       "fase": "precondicao"},
-    {"id": "cast",        "nome": "escolher o elenco", "fase": "precondicao"},
-    {"id": "discover",    "nome": "descobrir",     "fase": "nucleo"},
-    {"id": "design",      "nome": "desenhar",      "fase": "nucleo"},
-    {"id": "implement",   "nome": "implementar",   "fase": "nucleo"},
-    {"id": "deploy",      "nome": "instalar",      "fase": "nucleo"},
-    {"id": "reflect",     "nome": "refletir",      "fase": "analise"},
-    {"id": "write",       "nome": "escrever",      "fase": "analise"}
+    {
+      "id": "geral",
+      "nome": "geral",
+      "fase": "geral",
+      "en": "general",
+      "def": "Armadilhas que atravessam todo o processo, em qualquer etapa."
+    },
+    {
+      "id": "learn",
+      "nome": "aprender",
+      "fase": "precondicao",
+      "en": "learn",
+      "def": "Conhecer a literatura de visualização: técnicas, diretrizes e métodos de avaliação."
+    },
+    {
+      "id": "winnow",
+      "nome": "peneirar",
+      "fase": "precondicao",
+      "en": "winnow",
+      "def": "Separar as colaborações promissoras das que não servem: falar com muitos, ficar com poucos."
+    },
+    {
+      "id": "cast",
+      "nome": "escolher o elenco",
+      "fase": "precondicao",
+      "en": "cast",
+      "def": "Identificar os papéis das pessoas envolvidas, como o analista da linha da frente e o guardião."
+    },
+    {
+      "id": "discover",
+      "nome": "descobrir",
+      "fase": "nucleo",
+      "en": "discover",
+      "def": "Perceber o problema e as necessidades dos especialistas e traduzi-los em dados e tarefas abstratas."
+    },
+    {
+      "id": "design",
+      "nome": "desenhar",
+      "fase": "nucleo",
+      "en": "design",
+      "def": "Gerar e escolher soluções de visualização: codificação visual e interação."
+    },
+    {
+      "id": "implement",
+      "nome": "implementar",
+      "fase": "nucleo",
+      "en": "implement",
+      "def": "Construir protótipos e a ferramenta, de forma rápida e iterativa."
+    },
+    {
+      "id": "deploy",
+      "nome": "instalar",
+      "fase": "nucleo",
+      "en": "deploy",
+      "def": "Pôr a ferramenta nas mãos dos especialistas, em uso real, e recolher provas de que funciona."
+    },
+    {
+      "id": "reflect",
+      "nome": "refletir",
+      "fase": "analise",
+      "en": "reflect",
+      "def": "Confirmar, refinar, rejeitar ou propor diretrizes de desenho a partir do projeto."
+    },
+    {
+      "id": "write",
+      "nome": "escrever",
+      "fase": "analise",
+      "en": "write",
+      "def": "Escrever o artigo: abstrações claras e uma história centrada nos resultados."
+    }
   ],
   "armadilhas": [
-    {"pf": 1,  "etapa": "geral",     "prematura": true,  "pt": "Avanço prematuro: saltar etapas", "en": "premature advance: jumping forward over stages"},
-    {"pf": 2,  "etapa": "learn",     "prematura": true,  "pt": "Início prematuro: conhecimento insuficiente da literatura de visualização", "en": "premature start: insufficient knowledge of vis literature"},
-    {"pf": 3,  "etapa": "winnow",    "prematura": true,  "pt": "Compromisso prematuro: colaboração com as pessoas erradas", "en": "premature commitment: collaboration with wrong people"},
-    {"pf": 4,  "etapa": "winnow",    "prematura": false, "pt": "Não há (ainda) dados reais disponíveis", "en": "no real data available (yet)"},
-    {"pf": 5,  "etapa": "winnow",    "prematura": false, "pt": "Tempo insuficiente dos potenciais colaboradores", "en": "insufficient time available from potential collaborators"},
-    {"pf": 6,  "etapa": "winnow",    "prematura": false, "pt": "A visualização não é necessária: o problema pode ser automatizado", "en": "no need for visualization: problem can be automated"},
-    {"pf": 7,  "etapa": "winnow",    "prematura": false, "pt": "A competência do investigador não corresponde ao problema do domínio", "en": "researcher expertise does not match domain problem"},
-    {"pf": 8,  "etapa": "winnow",    "prematura": false, "pt": "Não há necessidade de investigação: projeto de engenharia, não de investigação", "en": "no need for research: engineering vs. research project"},
-    {"pf": 9,  "etapa": "winnow",    "prematura": false, "pt": "Não há necessidade de mudança: as ferramentas existentes são suficientes", "en": "no need for change: existing tools are good enough"},
-    {"pf": 10, "etapa": "winnow",    "prematura": false, "pt": "Não há uma tarefa real, importante ou recorrente", "en": "no real/important/recurring task"},
-    {"pf": 11, "etapa": "winnow",    "prematura": false, "pt": "Falta de entendimento com os colaboradores", "en": "no rapport with collaborators"},
-    {"pf": 12, "etapa": "cast",      "prematura": false, "pt": "Não identificar o analista da linha da frente e o guardião antes de começar", "en": "not identifying front line analyst and gatekeeper before start"},
-    {"pf": 13, "etapa": "cast",      "prematura": false, "pt": "Assumir que todos os projetos terão a mesma distribuição de papéis", "en": "assuming every project will have the same role distribution"},
-    {"pf": 14, "etapa": "cast",      "prematura": false, "pt": "Confundir outros criadores de ferramentas com utilizadores finais reais", "en": "mistaking fellow tool builders for real end users"},
-    {"pf": 15, "etapa": "discover",  "prematura": false, "pt": "Ignorar práticas que já funcionam bem", "en": "ignoring practices that currently work well"},
-    {"pf": 16, "etapa": "discover",  "prematura": false, "pt": "Esperar que baste conversar ou observar à distância", "en": "expecting just talking or fly on wall to work"},
-    {"pf": 17, "etapa": "discover",  "prematura": false, "pt": "Especialistas centrados no desenho da visualização e não no problema do domínio", "en": "experts focusing on visualization design vs. domain problem"},
-    {"pf": 18, "etapa": "discover",  "prematura": false, "pt": "Aprender os problemas e a linguagem deles: de menos ou de mais", "en": "learning their problems/language: too little / too much"},
-    {"pf": 19, "etapa": "design",    "prematura": false, "pt": "Abstração insuficiente", "en": "abstraction: too little"},
-    {"pf": 20, "etapa": "design",    "prematura": true,  "pt": "Compromisso prematuro com um desenho: espaço de alternativas demasiado pequeno", "en": "premature design commitment: consideration space too small"},
-    {"pf": 21, "etapa": "design",    "prematura": false, "pt": "Confundir trabalho orientado pela técnica com trabalho orientado pelo problema", "en": "mistaking technique-driven for problem-driven work"},
-    {"pf": 22, "etapa": "implement", "prematura": false, "pt": "Prototipagem que não é rápida", "en": "non-rapid prototyping"},
-    {"pf": 23, "etapa": "implement", "prematura": false, "pt": "Usabilidade: de menos ou de mais", "en": "usability: too little / too much"},
-    {"pf": 24, "etapa": "deploy",    "prematura": true,  "pt": "Fim prematuro: tempo de instalação insuficiente no calendário", "en": "premature end: insufficient deploy time built into schedule"},
-    {"pf": 25, "etapa": "deploy",    "prematura": false, "pt": "Cenário de utilização em vez de estudo de caso: tarefa, dados ou utilizador não reais", "en": "usage scenario not case study: non-real task/data/user"},
-    {"pf": 26, "etapa": "deploy",    "prematura": false, "pt": "O agrado dos utilizadores é necessário, mas não basta para validar", "en": "liking necessary but not sufficient for validation"},
-    {"pf": 27, "etapa": "reflect",   "prematura": false, "pt": "Não melhorar as diretrizes: confirmar, refinar, rejeitar, propor", "en": "failing to improve guidelines: confirm, refine, reject, propose"},
-    {"pf": 28, "etapa": "write",     "prematura": false, "pt": "Tempo de escrita insuficiente no calendário", "en": "insufficient writing time built into schedule"},
-    {"pf": 29, "etapa": "write",     "prematura": false, "pt": "Não ter contributo técnico não faz um bom design study", "en": "no technique contribution ≠ good design study"},
-    {"pf": 30, "etapa": "write",     "prematura": false, "pt": "Demasiado contexto do domínio no artigo", "en": "too much domain background in paper"},
-    {"pf": 31, "etapa": "write",     "prematura": false, "pt": "História contada por ordem cronológica em vez de centrada nos resultados", "en": "story told chronologically vs. focus on final results"},
-    {"pf": 32, "etapa": "write",     "prematura": true,  "pt": "Fim prematuro: ganhar a corrida em vez de preparar o concerto de estreia", "en": "premature end: win race vs. practice music for debut"}
+    {
+      "pf": 1,
+      "etapa": "geral",
+      "prematura": true,
+      "pt": "Avanço prematuro: saltar etapas",
+      "en": "premature advance: jumping forward over stages"
+    },
+    {
+      "pf": 2,
+      "etapa": "learn",
+      "prematura": true,
+      "pt": "Início prematuro: conhecimento insuficiente da literatura de visualização",
+      "en": "premature start: insufficient knowledge of vis literature"
+    },
+    {
+      "pf": 3,
+      "etapa": "winnow",
+      "prematura": true,
+      "pt": "Compromisso prematuro: colaboração com as pessoas erradas",
+      "en": "premature commitment: collaboration with wrong people"
+    },
+    {
+      "pf": 4,
+      "etapa": "winnow",
+      "prematura": false,
+      "pt": "Não há (ainda) dados reais disponíveis",
+      "en": "no real data available (yet)"
+    },
+    {
+      "pf": 5,
+      "etapa": "winnow",
+      "prematura": false,
+      "pt": "Tempo insuficiente dos potenciais colaboradores",
+      "en": "insufficient time available from potential collaborators"
+    },
+    {
+      "pf": 6,
+      "etapa": "winnow",
+      "prematura": false,
+      "pt": "A visualização não é necessária: o problema pode ser automatizado",
+      "en": "no need for visualization: problem can be automated"
+    },
+    {
+      "pf": 7,
+      "etapa": "winnow",
+      "prematura": false,
+      "pt": "A competência do investigador não corresponde ao problema do domínio",
+      "en": "researcher expertise does not match domain problem"
+    },
+    {
+      "pf": 8,
+      "etapa": "winnow",
+      "prematura": false,
+      "pt": "Não há necessidade de investigação: projeto de engenharia, não de investigação",
+      "en": "no need for research: engineering vs. research project"
+    },
+    {
+      "pf": 9,
+      "etapa": "winnow",
+      "prematura": false,
+      "pt": "Não há necessidade de mudança: as ferramentas existentes são suficientes",
+      "en": "no need for change: existing tools are good enough"
+    },
+    {
+      "pf": 10,
+      "etapa": "winnow",
+      "prematura": false,
+      "pt": "Não há uma tarefa real, importante ou recorrente",
+      "en": "no real/important/recurring task"
+    },
+    {
+      "pf": 11,
+      "etapa": "winnow",
+      "prematura": false,
+      "pt": "Falta de entendimento com os colaboradores",
+      "en": "no rapport with collaborators"
+    },
+    {
+      "pf": 12,
+      "etapa": "cast",
+      "prematura": false,
+      "pt": "Não identificar o analista da linha da frente e o guardião antes de começar",
+      "en": "not identifying front line analyst and gatekeeper before start"
+    },
+    {
+      "pf": 13,
+      "etapa": "cast",
+      "prematura": false,
+      "pt": "Assumir que todos os projetos terão a mesma distribuição de papéis",
+      "en": "assuming every project will have the same role distribution"
+    },
+    {
+      "pf": 14,
+      "etapa": "cast",
+      "prematura": false,
+      "pt": "Confundir outros criadores de ferramentas com utilizadores finais reais",
+      "en": "mistaking fellow tool builders for real end users"
+    },
+    {
+      "pf": 15,
+      "etapa": "discover",
+      "prematura": false,
+      "pt": "Ignorar práticas que já funcionam bem",
+      "en": "ignoring practices that currently work well"
+    },
+    {
+      "pf": 16,
+      "etapa": "discover",
+      "prematura": false,
+      "pt": "Esperar que baste conversar ou observar à distância",
+      "en": "expecting just talking or fly on wall to work"
+    },
+    {
+      "pf": 17,
+      "etapa": "discover",
+      "prematura": false,
+      "pt": "Especialistas centrados no desenho da visualização e não no problema do domínio",
+      "en": "experts focusing on visualization design vs. domain problem"
+    },
+    {
+      "pf": 18,
+      "etapa": "discover",
+      "prematura": false,
+      "pt": "Aprender os problemas e a linguagem deles: de menos ou de mais",
+      "en": "learning their problems/language: too little / too much"
+    },
+    {
+      "pf": 19,
+      "etapa": "design",
+      "prematura": false,
+      "pt": "Abstração insuficiente",
+      "en": "abstraction: too little"
+    },
+    {
+      "pf": 20,
+      "etapa": "design",
+      "prematura": true,
+      "pt": "Compromisso prematuro com um desenho: espaço de alternativas demasiado pequeno",
+      "en": "premature design commitment: consideration space too small"
+    },
+    {
+      "pf": 21,
+      "etapa": "design",
+      "prematura": false,
+      "pt": "Confundir trabalho orientado pela técnica com trabalho orientado pelo problema",
+      "en": "mistaking technique-driven for problem-driven work"
+    },
+    {
+      "pf": 22,
+      "etapa": "implement",
+      "prematura": false,
+      "pt": "Prototipagem que não é rápida",
+      "en": "non-rapid prototyping"
+    },
+    {
+      "pf": 23,
+      "etapa": "implement",
+      "prematura": false,
+      "pt": "Usabilidade: de menos ou de mais",
+      "en": "usability: too little / too much"
+    },
+    {
+      "pf": 24,
+      "etapa": "deploy",
+      "prematura": true,
+      "pt": "Fim prematuro: tempo de instalação insuficiente no calendário",
+      "en": "premature end: insufficient deploy time built into schedule"
+    },
+    {
+      "pf": 25,
+      "etapa": "deploy",
+      "prematura": false,
+      "pt": "Cenário de utilização em vez de estudo de caso: tarefa, dados ou utilizador não reais",
+      "en": "usage scenario not case study: non-real task/data/user"
+    },
+    {
+      "pf": 26,
+      "etapa": "deploy",
+      "prematura": false,
+      "pt": "O agrado dos utilizadores é necessário, mas não basta para validar",
+      "en": "liking necessary but not sufficient for validation"
+    },
+    {
+      "pf": 27,
+      "etapa": "reflect",
+      "prematura": false,
+      "pt": "Não melhorar as diretrizes: confirmar, refinar, rejeitar, propor",
+      "en": "failing to improve guidelines: confirm, refine, reject, propose"
+    },
+    {
+      "pf": 28,
+      "etapa": "write",
+      "prematura": false,
+      "pt": "Tempo de escrita insuficiente no calendário",
+      "en": "insufficient writing time built into schedule"
+    },
+    {
+      "pf": 29,
+      "etapa": "write",
+      "prematura": false,
+      "pt": "Não ter contributo técnico não faz um bom design study",
+      "en": "no technique contribution ≠ good design study"
+    },
+    {
+      "pf": 30,
+      "etapa": "write",
+      "prematura": false,
+      "pt": "Demasiado contexto do domínio no artigo",
+      "en": "too much domain background in paper"
+    },
+    {
+      "pf": 31,
+      "etapa": "write",
+      "prematura": false,
+      "pt": "História contada por ordem cronológica em vez de centrada nos resultados",
+      "en": "story told chronologically vs. focus on final results"
+    },
+    {
+      "pf": 32,
+      "etapa": "write",
+      "prematura": true,
+      "pt": "Fim prematuro: ganhar a corrida em vez de preparar o concerto de estreia",
+      "en": "premature end: win race vs. practice music for debut"
+    }
+  ],
+  "fases": [
+    {
+      "id": "precondicao",
+      "nome": "Pré-condições",
+      "en": "precondition",
+      "def": "Preparar o investigador e escolher as colaborações. Validação pessoal."
+    },
+    {
+      "id": "nucleo",
+      "nome": "Núcleo",
+      "en": "core",
+      "def": "Descobrir, desenhar, implementar e instalar com os especialistas. Validação virada para dentro."
+    },
+    {
+      "id": "analise",
+      "nome": "Análise",
+      "en": "analysis",
+      "def": "Refletir e escrever para os leitores e revisores. Validação virada para fora."
+    }
   ]
 }
