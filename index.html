@@ -83,7 +83,7 @@
     .attr("transform", a => `translate(${x(a.etapa) + x.bandwidth() / 2},${base - R - a.k * passo})`);
   g.append("circle").attr("r", R).attr("fill", a => cores[fase[a.etapa]]);
   g.append("text").text(a => a.pf);
-  g.append("title").text(a => `PF-${a.pf}: ${a.pt}`);
+  g.attr("role", "img").attr("aria-label", a => `PF-${a.pf}: ${a.pt}`);
 
   // etiquetas das etapas
   svg.append("g").selectAll("text").data(etapas).join("text")
