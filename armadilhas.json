@@ -4,7 +4,7 @@
   "etapas": [
     {"id": "geral",       "nome": "geral",         "fase": "geral"},
     {"id": "learn",       "nome": "aprender",      "fase": "precondicao"},
-    {"id": "winnow",      "nome": "joeirar",       "fase": "precondicao"},
+    {"id": "winnow",      "nome": "peneirar",       "fase": "precondicao"},
     {"id": "cast",        "nome": "escolher o elenco", "fase": "precondicao"},
     {"id": "discover",    "nome": "descobrir",     "fase": "nucleo"},
     {"id": "design",      "nome": "desenhar",      "fase": "nucleo"},
