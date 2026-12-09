@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As 32 armadilhas de um design study, etapa a etapa (Sedlmair, Meyer e Munzner, 2012)</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #222; margin: 0; background: #fff; }
+  main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; line-height: 1.25; }
+  .sub { color: #555; margin: 0 0 14px; font-size: 1rem; }
+  .controls { margin: 6px 0 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: .9rem; color: #555; }
+  button { font: inherit; font-size: .9rem; padding: 6px 12px; border: 1px solid #b03a2e; background: #fff; color: #b03a2e; border-radius: 4px; cursor: pointer; }
+  button[aria-pressed="true"] { background: #b03a2e; color: #fff; }
+  svg { width: 100%; height: auto; display: block; }
+  .pt circle { cursor: pointer; transition: opacity .25s; }
+  .pt text { pointer-events: none; font-size: 10px; fill: #fff; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+  .pt:focus { outline: none; }
+  .pt:focus circle, .pt:hover circle { stroke: #222; stroke-width: 2; }
+  .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid #bbb; border-radius: 4px; padding: 8px 10px; font-size: .85rem; max-width: 300px; box-shadow: 0 2px 8px rgba(0,0,0,.15); opacity: 0; transition: opacity .15s; }
+  .tip b { display: block; margin-bottom: 2px; }
+  .tip i { color: #666; display: block; margin-top: 4px; font-size: .78rem; }
+  footer { margin-top: 14px; font-size: .8rem; color: #666; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>20 das 32 armadilhas surgem antes da primeira linha de código</h1>
+  <p class="sub">As armadilhas que Sedlmair, Meyer e Munzner (2012) identificam em projetos de visualização feitos com especialistas, distribuídas pelas nove etapas do método. Cada ponto é uma armadilha: passe o rato (ou use o teclado) para a ler.</p>
+  <div class="controls">
+    <button id="btnPrem" aria-pressed="false">Destacar as armadilhas «prematuras»</button>
+    <span id="nota"></span>
+  </div>
+  <div id="fig"></div>
+  <footer>
+    Fonte: Sedlmair, M., Meyer, M., &amp; Munzner, T. (2012). Design study methodology: Reflections from the trenches and the stacks. <em>IEEE Transactions on Visualization and Computer Graphics, 18</em>(12), 2431–2440. https://doi.org/10.1109/TVCG.2012.213. Dados: tabela 1 (p. 2438), em tradução livre.<br>
+    Figura original feita em D3: não reproduz as figuras do artigo. Armando Correia, AF1 de VIS, Doutoramento em Ciência e Tecnologia Web, 2026.
+  </footer>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+(async function () {
+  const dados = await d3.json("armadilhas.json");
+  const etapas = dados.etapas, arm = dados.armadilhas;
+
+  const cores = { geral: "#8a8a8a", precondicao: "#2f6690", nucleo: "#3a7d44", analise: "#7b4b94" };
+  const nomesFase = { precondicao: "Pré-condições", nucleo: "Núcleo", analise: "Análise" };
+
+  const W = 960, H = 560, m = { t: 70, r: 20, b: 110, l: 20 };
+  const x = d3.scaleBand().domain(etapas.map(e => e.id)).range([m.l, W - m.r]).paddingInner(0.12);
+  const R = 13, passo = 30, base = H - m.b;
+
+  // posição de cada ponto na pilha da sua etapa
+  const cont = {};
+  arm.forEach(a => { cont[a.etapa] = (cont[a.etapa] || 0); a.k = cont[a.etapa]++; });
+  const fase = Object.fromEntries(etapas.map(e => [e.id, e.fase]));
+
+  const svg = d3.select("#fig").append("svg")
+    .attr("viewBox", [0, 0, W, H])
+    .attr("role", "img")
+    .attr("aria-label", "Gráfico de pontos: 32 armadilhas distribuídas por nove etapas. Joeirar tem 9, implementar tem 2. Vinte surgem antes da implementação.");
+
+  // zona antes da implementação
+  const xIni = x("learn") - 6, xImp = x("implement") - x.step() * x.paddingInner() / 2;
+  svg.append("rect").attr("x", xIni).attr("y", m.t - 10).attr("width", xImp - xIni).attr("height", base - m.t + 14)
+    .attr("fill", "#f3efe6");
+  svg.append("line").attr("x1", xImp).attr("x2", xImp).attr("y1", m.t - 40).attr("y2", base + 4)
+    .attr("stroke", "#444").attr("stroke-dasharray", "4 4");
+
+  const antes = arm.filter(a => ["learn", "winnow", "cast", "discover", "design"].includes(a.etapa)).length;
+  const depois = arm.filter(a => ["implement", "deploy", "reflect", "write"].includes(a.etapa)).length;
+  svg.append("text").attr("x", xImp - 10).attr("y", m.t - 28).attr("text-anchor", "end")
+    .attr("font-size", 15).attr("font-weight", 700).text(`${antes} antes de implementar`);
+  svg.append("text").attr("x", xImp + 10).attr("y", m.t - 28)
+    .attr("font-size", 15).attr("font-weight", 700).attr("fill", "#555").text(`${depois} a partir da implementação`);
+  svg.append("text").attr("x", xImp + 10).attr("y", m.t - 12)
+    .attr("font-size", 12).attr("fill", "#777").text("(a programação em si tem apenas 2)");
+
+  // pontos
+  const g = svg.append("g").selectAll("g").data(arm).join("g")
+    .attr("class", "pt").attr("tabindex", 0)
+    .attr("transform", a => `translate(${x(a.etapa) + x.bandwidth() / 2},${base - R - a.k * passo})`);
+  g.append("circle").attr("r", R).attr("fill", a => cores[fase[a.etapa]]);
+  g.append("text").text(a => a.pf);
+  g.append("title").text(a => `PF-${a.pf}: ${a.pt}`);
+
+  // etiquetas das etapas
+  svg.append("g").selectAll("text").data(etapas).join("text")
+    .attr("x", e => x(e.id) + x.bandwidth() / 2).attr("y", base + 22)
+    .attr("text-anchor", "middle").attr("font-size", 13)
+    .attr("font-weight", e => e.id === "winnow" || e.id === "implement" ? 700 : 400)
+    .text(e => e.nome);
+  svg.append("g").selectAll("text").data(etapas).join("text")
+    .attr("x", e => x(e.id) + x.bandwidth() / 2).attr("y", base + 40)
+    .attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#666")
+    .text(e => cont[e.id]);
+
+  // faixas das fases
+  const fases = d3.groups(etapas.filter(e => e.fase !== "geral"), e => e.fase);
+  fases.forEach(([f, es]) => {
+    const x0 = x(es[0].id), x1 = x(es[es.length - 1].id) + x.bandwidth();
+    svg.append("rect").attr("x", x0).attr("y", base + 54).attr("width", x1 - x0).attr("height", 5).attr("fill", cores[f]);
+    svg.append("text").attr("x", (x0 + x1) / 2).attr("y", base + 78).attr("text-anchor", "middle")
+      .attr("font-size", 13).attr("font-weight", 600).attr("fill", cores[f]).text(nomesFase[f]);
+  });
+  svg.append("text").attr("x", x("geral") + x.bandwidth() / 2).attr("y", base + 78).attr("text-anchor", "middle")
+    .attr("font-size", 12).attr("fill", cores.geral).text("transversal");
+
+  // anotação no joeirar
+  svg.append("text").attr("x", x("winnow") + x.bandwidth() / 2).attr("y", base - 9 * passo - 8)
+    .attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#333")
+    .text("escolher o problema e os parceiros");
+
+  // dica
+  const tip = d3.select("#tip");
+  const mostra = (ev, a) => {
+    const e = etapas.find(z => z.id === a.etapa);
+    tip.html(`<b>PF-${a.pf} · ${e.nome}</b>${a.pt}<i>${a.en}</i>`).style("opacity", 1);
+    const r = ev.currentTarget.getBoundingClientRect();
+    tip.style("left", (window.scrollX + r.right + 8) + "px").style("top", (window.scrollY + r.top - 8) + "px");
+  };
+  g.on("mouseenter focus", mostra).on("mouseleave blur", () => tip.style("opacity", 0));
+
+  // botão das prematuras
+  const nPrem = arm.filter(a => a.prematura).length;
+  const btn = d3.select("#btnPrem");
+  btn.on("click", () => {
+    const on = btn.attr("aria-pressed") !== "true";
+    btn.attr("aria-pressed", on);
+    g.select("circle").attr("opacity", a => !on || a.prematura ? 1 : 0.15)
+      .attr("fill", a => on && a.prematura ? "#b03a2e" : cores[fase[a.etapa]]);
+    d3.select("#nota").text(on ? `${nPrem} armadilhas falam em avançar, começar, comprometer-se ou terminar cedo demais, do início ao fim do projeto.` : "");
+  });
+})();
+</script>
+</body>
+</html>
