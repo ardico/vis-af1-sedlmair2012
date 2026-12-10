@@ -166,6 +166,7 @@
       .on("mouseenter focus", ev => mostraRot(ev, fd.nome, fd.en, fd.def, a => fase[a.etapa] === f))
       .on("mouseleave blur", saiRot);
   });
+  svg.append("rect").attr("x", x("geral")).attr("y", base + 54).attr("width", x.bandwidth()).attr("height", 5).attr("fill", cores.geral);
   svg.append("text").attr("x", x("geral") + x.bandwidth() / 2).attr("y", base + 78).attr("text-anchor", "middle")
     .attr("font-size", 13).attr("font-weight", 600).attr("fill", cores.geral).text("Transversal")
     .attr("class", "rot").attr("tabindex", 0)
