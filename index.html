@@ -47,8 +47,8 @@
 <body>
 <main>
   <span class="eyebrow">VIS · AF1 · Sedlmair, Meyer e Munzner (2012)</span>
-  <h1><em>20 das 32</em> armadilhas surgem antes da primeira linha de código</h1>
-  <p class="sub">As armadilhas que os autores identificam em projetos de visualização feitos com especialistas, distribuídas pelas nove etapas do método. Cada ponto é uma armadilha: passe o rato (ou use o teclado) para a ler. Passe também pelos nomes das etapas e das fases: a explicação aparece e os pontos respetivos ficam em destaque.</p>
+  <h1><em>20 das 32</em> armadilhas descritas pelos autores pertencem às etapas anteriores à programação</h1>
+  <p class="sub">As armadilhas que os autores identificam em projetos de visualização feitos com especialistas, distribuídas pelas nove etapas do método. A figura mostra onde os autores situam cada armadilha, não quantas vezes ocorrem nem a sua gravidade. Cada ponto é uma armadilha: passe o rato (ou use o teclado) para a ler. Passe também pelos nomes das etapas e das fases: a explicação aparece e os pontos respetivos ficam em destaque.</p>
   <div class="stats">
     <div class="stat"><b>32</b><span>armadilhas no total</span></div>
     <div class="stat dest"><b>20</b><span>antes de implementar</span></div>
@@ -109,7 +109,7 @@
   const svg = d3.select("#fig").append("svg")
     .attr("viewBox", [0, 0, W, H])
     .attr("role", "img")
-    .attr("aria-label", "Gráfico de pontos: 32 armadilhas distribuídas por nove etapas. Joeirar tem 9, implementar tem 2. Vinte surgem antes da implementação.");
+    .attr("aria-label", "Gráfico de pontos: 32 armadilhas distribuídas por nove etapas. Peneirar tem 9, implementar tem 2. Vinte pertencem às etapas anteriores à implementação.");
 
   // zona antes da implementação
   const xIni = x("learn") - 6, xImp = x("implement") - x.step() * x.paddingInner() / 2;
